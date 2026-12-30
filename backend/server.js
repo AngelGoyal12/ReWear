@@ -4,8 +4,10 @@ const cors = require("cors");
 const productRoutes = require("./routes/productRoutes");
 const authRoutes = require("./routes/authRoutes");
 const authMiddleware = require("./middleware/authMiddleware");
+const { requireAdmin } = require("./middleware/authMiddleware");
 const profileRoutes = require("./routes/profileRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const pool = require("./config/db");
 
@@ -61,11 +63,18 @@ app.get("/api/protected", authMiddleware, (req, res) => {
     });
 });
 
+app.get("/api/admin/test", authMiddleware, requireAdmin, (req, res) => {
+    res.json({
+        message: "Admin access verified successfully!",
+        admin: req.user
+    });
+});
 
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

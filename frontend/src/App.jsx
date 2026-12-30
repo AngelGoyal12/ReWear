@@ -25,13 +25,19 @@ import EditProfile from "./pages/EditProfile";
 import MyOrders from "./pages/MyOrders";
 import ReceivedOrders from "./pages/ReceivedOrders";
 import OrderDetails from "./pages/OrderDetails";
-
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminUsers from "./pages/AdminUsers";
+import AdminProducts from "./pages/AdminProducts";
 import Payment from "./pages/Payment";
 import { ToastProvider } from "./context/ToastContext";
 import API_BASE_URL from "./utils/api";
+import AdminLayout from "./components/AdminLayout";
+import AdminOrders from "./pages/AdminOrders";
+import AdminOrderDetails from "./pages/AdminOrderDetails";
 
 function App() {
     const location = useLocation();
+    const isAdminRoute = location.pathname.startsWith("/admin");
 
     const [products, setProducts] = useState([]);
     const [search, setSearch] = useState("");
@@ -100,7 +106,7 @@ function App() {
     return (
         <ToastProvider>
             <>
-                <Navbar />
+                {!isAdminRoute && <Navbar />}
                 <div key={location.pathname} className="page-transition">
                     <Routes location={location}>
 
@@ -486,11 +492,64 @@ function App() {
                                 </ProtectedRoute>
                             }
                         />
+                        <Route
+                            path="/admin"
+                            element={
+                                <ProtectedRoute adminOnly={true}>
+                                    <AdminLayout>
+                                        <AdminDashboard />
+                                    </AdminLayout>
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="/admin/users"
+                            element={
+                                <ProtectedRoute adminOnly={true}>
+                                    <AdminLayout>
+                                        <AdminUsers />
+                                    </AdminLayout>
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="/admin/products"
+                            element={
+                                <ProtectedRoute adminOnly={true}>
+                                    <AdminLayout>
+                                        <AdminProducts />
+                                    </AdminLayout>
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="/admin/orders"
+                            element={
+                                <ProtectedRoute adminOnly={true}>
+                                    <AdminLayout>
+                                        <AdminOrders />
+                                    </AdminLayout>
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/admin/orders/:id"
+                            element={
+                                <ProtectedRoute adminOnly={true}>
+                                    <AdminLayout>
+                                        <AdminOrderDetails />
+                                    </AdminLayout>
+                                </ProtectedRoute>
+                            }
+                        />
 
                     </Routes>
                 </div>
 
-                <Footer />
+                {!isAdminRoute && <Footer />}
             </>
         </ToastProvider>
     );

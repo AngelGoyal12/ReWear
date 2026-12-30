@@ -114,6 +114,16 @@ function Navbar() {
                                             My orders
                                         </Link>
 
+                                        {user?.role === "ADMIN" && (
+                                            <>
+                                                <div className="dropdown-divider" />
+
+                                                <Link to="/admin" onClick={closeMenus}>
+                                                    ◫ &nbsp; Admin Dashboard
+                                                </Link>
+                                            </>
+                                        )}
+
                                         <div className="dropdown-divider" />
 
                                         <Link to="/purchase-requests" onClick={closeMenus}>
